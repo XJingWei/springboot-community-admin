@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="社区内容审核后台，管理举报队列、处理结果和审核日志。">
+  <link rel="stylesheet" href="/styles.css">
+  <title>社区内容审核后台</title>
+</head>
+<body>
+  <header class="top"><div class="frame"><h1>社区内容审核</h1></div></header>
+  <main class="frame">
+    <section aria-labelledby="new-heading" class="panel">
+      <h2 id="new-heading">录入举报</h2>
+      <form id="new-report">
+        <div class="form-row">
+          <label>内容标题<input name="subject" maxlength="100" required></label>
+          <label>来源编号<input name="sourceRef" maxlength="80" placeholder="例如 post:23" required></label>
+        </div>
+        <label>举报原因<textarea name="reason" maxlength="500" rows="2" required></textarea></label>
+        <button type="submit" class="primary">提交举报</button>
+      </form>
+    </section>
+    <p id="feedback" role="status" aria-live="polite"></p>
+    <div class="workspace">
+      <section class="panel" aria-labelledby="queue-heading">
+        <h2 id="queue-heading">举报队列</h2>
+        <label>审核状态
+          <select id="filter">
+            <option value="PENDING">待处理</option>
+            <option value="RESOLVED">已处理</option>
+            <option value="DISMISSED">已驳回</option>
+            <option value="">全部</option>
+          </select>
+        </label>
+        <p id="empty-queue" class="muted" hidden>当前状态下没有举报。</p>
+        <ul id="queue" class="queue"></ul>
+        <button id="more" type="button" hidden>加载更早记录</button>
+      </section>
+      <section class="panel" aria-labelledby="detail-heading">
+        <h2 id="detail-heading">举报详情</h2>
+        <p id="empty-detail" class="muted">从队列中选择一条举报查看详情。</p>
+        <div id="detail" hidden>
+          <h3 id="subject"></h3>
+          <p id="summary" class="muted"></p>
+          <p id="reason" class="reason"></p>
+          <form id="review">
+            <div class="form-row">
+              <label>审核员<input name="reviewer" maxlength="40" required></label>
+              <label>审核结果
+                <select name="outcome">
+                  <option value="RESOLVED">标记为已处理</option>
+                  <option value="DISMISSED">驳回举报</option>
+                </select>
+              </label>
+            </div>
+            <label>处理说明<textarea name="note" maxlength="500" rows="2" required></textarea></label>
+            <button type="submit" class="primary">保存审核结果</button>
+          </form>
+          <h3>审核记录</h3>
+          <p id="empty-history" class="muted" hidden>暂无审核记录。</p>
+          <ul id="history" class="history"></ul>
+        </div>
+      </section>
+    </div>
+  </main>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
