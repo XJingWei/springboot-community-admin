@@ -4,4 +4,4 @@ A Java 17 and Spring Boot 3 moderation dashboard and REST API for community repo
 
 Run `mvn spring-boot:run` and open port 8082 in your browser. Run `mvn verify` for workflow and concurrency tests.
 
-[Chinese README and product references](README.md) · [MIT](LICENSE)
+[Live Youmao H5](https://m.youmao.pro/) · [App download](https://app.youmao.pro/) · [Chinese README and QR codes](README.md#友猫产品演示与体验) · [MIT](LICENSE)

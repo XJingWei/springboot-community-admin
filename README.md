@@ -1,8 +1,39 @@
 # Spring Boot 社区运营后台 · 举报队列、内容审核与审计日志
 
-一个基于 **Java 17、Spring Boot 3 和 JDBC** 的社区运营后台，附带由 Java 应用直接提供的 Web 界面。实现从用户举报或运营工单录入、待审核排队、人工判定到审计查询的流程，可用于论坛内容管理、UGC 社区、评论治理和品牌社群运营。
+一个用 **Java 17 和 Spring Boot 3** 实现的社区内容审核后台，附带可在浏览器打开的管理界面。适合论坛、UGC 社区和品牌社群管理用户举报与运营工单。
 
-[English](README.en.md)
+**这个仓库可以直接跑通**　录入举报 → 查看待处理队列 → 处理或驳回 → 查询审计记录。两人同时提交时，系统只接受一份有效决策。
+
+[本地运行](#快速开始) · [English](README.en.md)
+
+## 友猫产品演示与体验
+
+[直接打开 H5](https://m.youmao.pro/) · [下载友猫 App](https://app.youmao.pro/) · [友猫 Web 入口](https://www.youmao.pro/) · [产品官网](https://www.chongyou.info/) · [功能文档](https://www.yuque.com/ecvnlg/bi6m7t)
+
+<table>
+  <thead>
+    <tr>
+      <th>App 体验（Android / iOS）</th>
+      <th>手机 H5 体验</th>
+      <th>微信小程序体验</th>
+      <th>微信联系</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="center"><a href="https://app.youmao.pro/"><img src="./docs/product/app-qr.png" alt="友猫 App 下载与体验二维码" width="126"></a></td>
+      <td align="center"><a href="https://m.youmao.pro/"><img src="./docs/product/h5-qr.png" alt="友猫 H5 体验二维码" width="126"></a></td>
+      <td align="center"><img src="./docs/product/mini-qr.jpg" alt="友猫微信小程序体验码" width="126"></td>
+      <td align="center"><img src="./docs/product/wechat.png" alt="友猫微信联系二维码" width="144"></td>
+    </tr>
+  </tbody>
+</table>
+
+**体验建议**　进入友猫 App 或 H5，登录后从帖子详情或个人中心查看举报和反馈入口。审核员操作可按下方「快速开始」启动本仓库管理界面，走完处理、驳回及审计查询。友猫产品管理端的体验可通过微信咨询。
+
+友猫产品前端采用 uni-app，后端采用 Java Spring Boot 微服务架构。产品包含图文和短视频动态、话题与圈子、问答、互动消息和 IM 即时通讯。
+
+![友猫真实产品个人中心，展示用户资料、服务入口和举报反馈入口](./docs/product/youmao-preview.webp)
 
 ## 功能与审核流程
 
@@ -55,15 +86,9 @@ mvn verify
 
 示例源代码采用 [MIT 许可](LICENSE)。产品图和微信二维码保留相关权利。
 
-## 产品参考与交流
+## 友猫 V2 完整产品界面
 
-友猫社区是本文产品图的实际产品。前端采用 uni-app，后端采用 Java Spring Boot 微服务架构，覆盖 App、微信小程序和 H5。下面的长图展示友猫的社区首页、动态广场、圈子、个人中心和即时通讯等功能。
-
-[宠友信息官网](https://www.chongyou.info/) · [友猫 Web 端](https://www.youmao.pro/) · [产品功能文档](https://www.yuque.com/ecvnlg/bi6m7t)
-
-技术接入或需求交流可通过仓库 Issues，也可以扫描友猫微信联系码。
-
-<img src="./docs/product/wechat.png" alt="友猫微信联系二维码" width="155">
+两张长图直接展示首页、动态广场、圈子、个人中心、即时通讯与运营模块。
 
 ![友猫社区 V2 产品界面长图一，包括首页、动态广场、话题与圈子](./docs/product/youmao-v2-1.webp)
 
